@@ -1,0 +1,26 @@
+namespace com.sprightly.ingest.fb;
+
+table FieldDefinition {
+  name: string;
+  type: string;
+  required: bool;
+}
+
+table DeviceDataFormat {
+  device_type_id: string;
+  schema_version: string;
+  fields: [FieldDefinition];
+}
+
+table KeyValue {
+  key: string;
+  value: string;
+}
+
+table DeviceRecord {
+  device_id: string;
+  timestamp: long;
+  data: [KeyValue];
+}
+
+root_type DeviceRecord;
